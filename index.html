@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23161c24'/%3E%3Crect x='28' y='45' width='44' height='34' rx='8' fill='%23d9b46a'/%3E%3Cpath d='M35 45 v-8 a15 15 0 0 1 30 0 v8' stroke='%23d9b46a' stroke-width='8' fill='none'/%3E%3Ccircle cx='50' cy='59' r='5' fill='%23161c24'/%3E%3Crect x='47' y='59' width='6' height='11' rx='3' fill='%23161c24'/%3E%3C/svg%3E">
 <title>Claves Godoy</title>
-<!-- v3: clave protegida (no visible en el código) + ícono -->
+<!-- v4: arreglo ver contraseña en móvil -->
 <style>
   :root{
     --bg:#0d1117;
@@ -192,6 +192,7 @@
     #newFolderBtn{flex-shrink:0;border:1px dashed var(--border)}
     main{padding:16px}
     .card .pw{display:none}
+    .card .pw.visible{display:block;flex-basis:100%;min-width:0;margin-top:4px;color:var(--text)}
     header h1{font-size:15px}
     .iconBtn{padding:7px 9px;font-size:12px}
   }
@@ -642,8 +643,8 @@ function copyPass(id){
 function togglePw(id, btn){
   const el = document.getElementById("pw" + id);
   const e = data.entries.find(x => x.id === id);
-  if(el.dataset.shown === "1"){ el.textContent = "••••••••"; el.dataset.shown = "0"; btn.textContent = "👁"; }
-  else{ el.textContent = e.pass; el.dataset.shown = "1"; btn.textContent = "🙈"; }
+  if(el.dataset.shown === "1"){ el.textContent = "••••••••"; el.dataset.shown = "0"; btn.textContent = "👁"; el.classList.remove("visible"); }
+  else{ el.textContent = e.pass; el.dataset.shown = "1"; btn.textContent = "🙈"; el.classList.add("visible"); }
 }
 function genPass(){
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789!@#$%&*";
